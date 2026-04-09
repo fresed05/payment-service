@@ -165,8 +165,7 @@ curl -X POST http://localhost:8000/api/v1/payments \
 | Exchange | `payments` (direct) | Основная очередь платежей |
 | Queue | `payments.new` | Новые платежи |
 | Queue | `payments.new.retry.1` | Retry #1 (TTL 1с) |
-| Queue | `payments.new.retry.2` | Retry #2 (TTL 2с) |
-| Queue | `payments.new.retry.2` | Retry #2 (последняя) |
+| Queue | `payments.new.retry.2` | Retry #2 (последняя, TTL 2с) |
 | Exchange | `payments.dlx` (direct) | Dead letter exchange |
 | Queue | `payments.new.dlq` | Мёртвая очередь (после 3 retry) |
 

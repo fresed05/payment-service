@@ -61,7 +61,8 @@ async def handle_payment_message(body: dict) -> None:
             raise ValueError(f"Платёж {payment_id} не найден")
 
         payment.status = status
-        payment.processed_at = datetime.now(timezone.utc).replace(tzinfo=None)
+        processed_at = datetime.now(timezone.utc).replace(tzinfo=None)
+        payment.processed_at = processed_at
         await session.commit()
 
     logger.info(f"Статус платежа {payment_id} обновлён на {status}")
@@ -72,7 +73,7 @@ async def handle_payment_message(body: dict) -> None:
         "status": status,
         "amount": amount,
         "currency": currency,
-        "processed_at": payment.processed_at.isoformat(),
+        "processed_at": processed_at.isoformat(),
     }
 
     webhook_success = await send_webhook(webhook_url, webhook_payload)

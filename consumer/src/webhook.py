@@ -30,18 +30,18 @@ async def send_webhook(webhook_url: str, payload: dict) -> bool:
                 else:
                     logger.warning(
                         f"Webhook вернул статус {response.status_code} "
-                        f"для {webhook_url} (попытка {attempt + 1}/{max_retries + 1})"
+                        f"для {webhook_url} (попытка {attempt + 1}/{max_retries})"
                     )
         except httpx.RequestError as e:
             logger.warning(
                 f"Запрос webhook не удался для {webhook_url}: {e} "
-                f"(попытка {attempt + 1}/{max_retries + 1})"
+                f"(попытка {attempt + 1}/{max_retries})"
             )
 
-        if attempt < max_retries:
+        if attempt < max_retries - 1:
             delay = base_delay * (2**attempt)
             logger.info(f"Повтор webhook через {delay}с (попытка {attempt + 2})")
             await asyncio.sleep(delay)
 
-    logger.error(f"Webhook не доставлен после {max_retries + 1} попыток: {webhook_url}")
+    logger.error(f"Webhook не доставлен после {max_retries} попыток: {webhook_url}")
     return False

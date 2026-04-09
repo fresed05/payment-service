@@ -33,23 +33,25 @@ main_queue = RabbitQueue(
     },
 )
 
-# Попытка 2: retry1, при ошибке -> retry2
+# Попытка 2: retry1, при ошибке -> retry2 (TTL 1с)
 retry1_queue = RabbitQueue(
     "payments.new.retry.1",
     durable=True,
     arguments={
         "x-dead-letter-exchange": "",
         "x-dead-letter-routing-key": "payments.new.retry.2",
+        "x-message-ttl": 1000,
     },
 )
 
-# Попытка 3: retry2 (последняя), при ошибке -> DLQ
+# Попытка 3: retry2 (последняя), при ошибке -> DLQ (TTL 2с)
 retry2_queue = RabbitQueue(
     "payments.new.retry.2",
     durable=True,
     arguments={
         "x-dead-letter-exchange": "payments.dlx",
         "x-dead-letter-routing-key": "payment.failed",
+        "x-message-ttl": 2000,
     },
 )
 
